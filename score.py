@@ -1,17 +1,4 @@
-"""Turns the model's output and the person's habits into one addiction risk score.
 
-  model        rule_model.pkl, averaged over screen times up to 2 hours either way, so that a small
-               change in screen time can't make the score jump
-  habits       a weighted average of simple habit scales, set by hand (habit_parts below)
-  teenagers    teen_model.pkl takes the place of rule_model.pkl up to age 15, and counts for part of the
-               score at 16 and 17 (teen_part), so there is no big drop at 18. A teenager never scores lower than the adult score
-               for the same answers, so getting older never raises the score
-  age          every year younger raises the score a little, every year older lowers it, with
-               no change at TYPICAL_AGE or when age is left blank. Also set by hand (AGE_STEP)
-
-MODEL_SHARE sets how much the model counts, and the habits get the rest. After changing it, run
-rule_model.py again to see how often the score is right.
-"""
 import numpy as np
 
 MODEL_SHARE = 0.7
