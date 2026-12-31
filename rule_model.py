@@ -1,10 +1,4 @@
-"""The model behind the score. It learns from train.csv but must follow common-sense rules.
-
-The notebook's model (smartphone_model.pkl) is a little more accurate, but it can say that more
-gaming or less sleep lowers the risk. This one is not allowed to: see RULES.
-
-Train:  put train.csv in this folder and run  myenv\\Scripts\\python rule_model.py
-        It prints how good the whole score is on people it has not seen, then saves rule_model.pkl.
+"""The model used for age group 18-35.
 """
 import pickle
 import platform
