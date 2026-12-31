@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smartphone addiction check</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--page:#eef4ff;--card:#fff;--ink:#17233c;--ink2:#56627a;--line:#dce5f5;--field:#8391ab;--base:#b4bfd3;
+--accent:#1f5fd6;--on-accent:#fff;--wash:#fff3d6;--up:#ec4647;--down:#257de0;--s1:#257de0;--s2:#f47230;--s3:#00b894;--rest:#b4bfd3;--track:#e6edf9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px 48px}
+header{background:var(--accent);color:#fff;padding:28px 0 88px;margin-bottom:-64px}
+header>div{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;gap:24px;justify-content:space-between;align-items:flex-start}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 14px}
+p{margin:0}
+.muted{color:var(--ink2);font-size:14px}
+.github{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.github i{width:16px;height:16px;background:#17233c;transform:scale(1.9);clip-path:path("M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z")}
+.github:hover{background:#ffd76a}
+.github:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(31,63,130,.10)}
+fieldset{border:0;padding:16px;margin:0 0 16px;min-width:0;border-radius:12px;background:var(--tint)}
+legend{float:left;width:100%;font-weight:650;padding:0;margin-bottom:12px;color:var(--deep)}
+legend+*{clear:both}
+fieldset:nth-of-type(1){--tint:#e8f1ff;--deep:#1b56bd}
+fieldset:nth-of-type(2){--tint:#ffeee4;--deep:#a53d0b}
+fieldset:nth-of-type(3){--tint:#e0f7f1;--deep:#00684f}
+fieldset:nth-of-type(4){--tint:#efebff;--deep:#5236c4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f label,.f .lab{display:block;font-size:14px;margin-bottom:6px}
+.box{display:flex;align-items:center;border:1px solid var(--field);border-radius:8px;background:var(--card)}
+.box:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.box input{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;padding:10px 0 10px 12px;outline:0;appearance:textfield;-moz-appearance:textfield}
+.box input::-webkit-inner-spin-button{display:none}
+.box span{color:var(--ink2);font-size:13px;padding:0 12px;white-space:nowrap}
+.bad .box{border-color:var(--up)}
+.err{font-size:13px;margin-top:4px}
+.pick{display:flex;border:1px solid var(--field);border-radius:8px;overflow:hidden;background:var(--card)}
+.pick label{flex:1;margin:0;position:relative;text-align:center;font-size:14px;padding:11px 4px;cursor:pointer}
+.pick label+label{border-left:1px solid var(--line)}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){background:var(--deep);color:#fff;font-weight:600}
+.pick label:has(:focus-visible){box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 4px var(--accent)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--field);background:var(--card);color:inherit}
+button:hover{background:var(--track)}
+button.main,button.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+button.main{flex:1}
+button.main:hover{background:#174cb0}
+button.pdf{background:#00755e;border-color:#00755e}
+button.pdf:hover{background:#005c4a}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.notice{background:var(--wash);border-radius:8px;padding:12px 16px;font-size:14px;margin-bottom:24px}
+.score{display:flex;gap:24px;align-items:center;border-radius:12px;padding:20px;background:#ffeaea;--tone:#dc3c3d}
+.score.ok{background:#e4f8e7;--tone:#0a9a20}
+.ring{flex:none;width:148px;height:148px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tone) calc(var(--p)*1%),#fff 0)}
+.ring div{width:112px;height:112px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:36px;font-weight:700;letter-spacing:-.02em}
+.verdict{font-size:22px;line-height:1.25;font-weight:650;margin-bottom:6px}
+#out .actions{margin-top:16px}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+section h2{margin-bottom:4px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:14px;padding:5px 0}
+.plot{position:relative;height:20px}
+.plot::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:1px solid var(--base)}
+.bar{position:absolute;top:3px;height:14px}
+.val{position:absolute;top:0;line-height:20px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:10px 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.split{display:flex;gap:2px;height:14px;margin-top:14px}
+.split i{border-radius:4px;min-width:3px}
+#chat{margin-top:24px}
+#log{display:flex;flex-direction:column;gap:12px;margin:16px 0;max-height:460px;overflow-y:auto}
+.msg{max-width:min(640px,88%);padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e0f7f1}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff}
+.msg.error{background:#fff;border:1px solid var(--up)}
+.msg.wait{color:var(--ink2)}
+.starters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.starters button{font-weight:500;font-size:14px;padding:8px 14px;border:0;background:#efebff;color:#5236c4}
+.starters button:hover{background:#dfd7ff}
+#ask{display:flex;gap:12px}
+#ask .box{flex:1;min-width:0}
+#ask input{padding-right:12px}
+#ask button{flex:none}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){header>div,.wrap{padding-left:16px;padding-right:16px}h1{font-size:26px}.card{padding:16px}.grid{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:112px 1fr}.score{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header><div>
+  <div>
+    <h1>Smartphone addiction check</h1>
+    <p>Enter someone's phone habits and get an addiction risk score, with tips on what to change.</p>
+  </div>
+  <a class="github" href="https://github.com/Prakharag1" target="_blank" rel="noopener" title="GitHub: Prakharag1" aria-label="GitHub profile of Prakharag1"><i></i></a>
+</div></header>
+<div class="wrap">
+{% if not model_ready %}
+<div class="notice" id="nomodel"><strong>The model is not here yet.</strong> Put <code>rule_model.pkl</code> in the project folder, then press Predict. No restart needed.</div>
+{% endif %}
+<div class="cols">
+  <form class="card" id="form" novalidate>
+    {% for title, fields in sections %}
+    <fieldset>
+      <legend>{{ title }}</legend>
+      <div class="grid">
+      {% for f in fields %}
+        <div class="f">
+        {% if f.options %}
+          <div class="lab" id="l-{{ f.name }}">{{ f.label }}</div>
+          <div class="pick" role="radiogroup" aria-labelledby="l-{{ f.name }}">
+          {% for o in f.options %}<label><input type="radio" name="{{ f.name }}" value="{{ o }}">{{ o }}</label>{% endfor %}
+          </div>
+        {% else %}
+          <label for="{{ f.name }}">{{ f.label }}</label>
+          <div class="box"><input type="number" inputmode="decimal" id="{{ f.name }}" name="{{ f.name }}" min="0" max="{{ f.max }}" step="{{ f.step }}" aria-describedby="e-{{ f.name }}"><span>{{ f.unit }}</span></div>
+          <div class="err" id="e-{{ f.name }}" hidden></div>
+        {% endif %}
+        </div>
+      {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="actions">
+      <button class="main" id="go">Predict</button>
+      <button type="button" id="example">Use an example</button>
+      <button type="reset">Clear</button>
+    </div>
+    <p class="muted" style="margin-top:12px">Leave anything you don't know blank. A typical value is used instead.</p>
+  </form>
+
+  <div class="card" id="results" aria-live="polite">
+    <div id="empty">
+      <h2>Prediction</h2>
+      <p class="muted" id="msg">Fill in the form and press Predict. The result appears here.</p>
+    </div>
+    <div id="out" hidden>
+      <div class="score" id="score">
+        <div class="ring"><div id="pct"></div></div>
+        <div>
+          <div class="verdict" id="verdict"></div>
+          <p class="muted">Addiction risk score. 50% or more counts as addicted.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="pdf" id="pdf">Download PDF report</button>
+        <button type="button" id="discuss">Discuss this result</button>
+      </div>
+      <p class="err" id="pdferr" role="alert"></p>
+      <p class="muted" id="blank" style="margin-top:12px"></p>
+      <section id="effects">
+        <h2>What moved the score</h2>
+        <p class="muted">Change in percentage points, compared with a healthy level or a typical age.</p>
+        <div class="key"><span><i style="background:var(--down)"></i>Lowers the score</span><span><i style="background:var(--up)"></i>Raises the score</span></div>
+        <div id="bars"></div>
+      </section>
+      <section id="day">
+        <h2>Where daily screen time goes</h2>
+        <p class="muted" id="daynote"></p>
+        <div class="split" id="split" role="img"></div>
+        <div class="key" id="splitkey"></div>
+      </section>
+      <section><p class="muted">This is an AI analysis based on past data trends and phone habits, not a medical diagnosis.</p></section>
+    </div>
+  </div>
+</div>
+<div class="card" id="chat" hidden>
+  <h2 style="margin-bottom:4px">Discuss your result</h2>
+  <p class="muted">The chatbot already knows your score and the details you entered.</p>
+  <div class="notice" id="nokey" style="margin:16px 0 0" hidden><strong>The chatbot needs an API key.</strong> In the project folder, copy <code>.env.example</code>, name the copy <code>.env</code>, and paste in one key from OpenRouter, OpenAI or Hugging Face. Then send your message. No restart needed.</div>
+  <div id="log" role="log" aria-label="Conversation"></div>
+  <div class="starters" id="starters">
+    <button type="button">Why did I get this score?</button>
+    <button type="button">What should I change first?</button>
+    <button type="button">Make me a 7-day plan</button>
+  </div>
+  <form id="ask">
+    <div class="box"><input id="question" maxlength="2000" autocomplete="off" placeholder="Ask about your result" aria-label="Your message"></div>
+    <button class="main" id="send">Send</button>
+  </form>
+  <p class="muted" id="privacy" style="margin-top:12px"></p>
+</div>
+</div>
+<script>
+const FIELDS = {{ fields | tojson }};
+const byName = Object.fromEntries(FIELDS.map(f => [f.name, f]));
+const $ = id => document.getElementById(id);
+const form = $("form");
+let ticket = 0;
+let talk = {person: null, messages: []};
+
+function readForm() {
+  const data = {};
+  let firstBad = null;
+  for (const f of FIELDS) {
+    if (f.options) {
+      const picked = form.querySelector(`input[name="${f.name}"]:checked`);
+      if (picked) data[f.name] = picked.value;
+      continue;
+    }
+    const input = $(f.name), error = $("e-" + f.name);
+    const wrong = input.validity.badInput || (input.value !== "" && (+input.value < 0 || +input.value > f.max));
+    error.hidden = !wrong;
+    error.textContent = wrong ? `Enter a number from 0 to ${f.max}.` : "";
+    input.closest(".f").classList.toggle("bad", wrong);
+    input.setAttribute("aria-invalid", wrong);
+    if (wrong) firstBad ??= input;
+    else if (input.value !== "") data[f.name] = +input.value;
+  }
+  firstBad?.focus();
+  return firstBad ? null : data;
+}
+
+function message(text) {
+  startChat(null);
+  $("out").hidden = true; $("empty").hidden = false; $("msg").textContent = text;
+}
+
+function el(tag, props = {}, style = {}) {
+  const e = Object.assign(document.createElement(tag), props);
+  Object.assign(e.style, style);
+  return e;
+}
+
+function provider(name) {
+  $("nokey").hidden = !!name;
+  $("privacy").textContent = `Your score, your answers and your messages are sent to ${name || "the service you choose"} to write the replies.`;
+}
+
+function startChat(person, name) {
+  talk = {person, messages: []};  // a new object, so a late reply to the old chat is dropped
+  $("chat").hidden = !person;
+  $("log").replaceChildren();
+  $("starters").hidden = false;
+  $("send").disabled = false;
+  provider(name);
+}
+
+function bubble(kind, text) {
+  const b = el("div", {className: "msg " + kind});
+  // Text only, never HTML. **bold** is the one bit of formatting models add anyway.
+  text.split(/\*\*(.+?)\*\*/g).forEach((part, i) => b.append(i % 2 ? el("strong", {textContent: part}) : part));
+  $("log").append(b);
+  $("log").scrollTop = $("log").scrollHeight;
+  return b;
+}
+
+async function ask(text) {
+  text = text.trim();
+  if (!text || $("send").disabled) return;
+  const mine = talk;
+  mine.messages.push({role: "user", content: text});
+  const question = bubble("user", text), wait = bubble("wait", "Thinking…");
+  $("question").value = ""; $("starters").hidden = true; $("send").disabled = true;
+  let problem = "";
+  try {
+    const res = await fetch("/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({person: mine.person, messages: mine.messages.slice(-19)})});
+    const body = await res.json().catch(() => ({}));
+    if (mine !== talk) return;
+    if (res.ok) {
+      mine.messages.push({role: "assistant", content: body.reply.slice(0, 8000)});
+      bubble("", body.reply);
+      provider(body.chat_provider);
+    } else {
+      problem = typeof body.detail === "string" ? body.detail : "That message was not accepted. Try a shorter one.";
+      if (res.status === 503) provider(null);
+    }
+  } catch {
+    problem = "Could not reach the server. Check that app.py is still running.";
+  }
+  if (mine !== talk) return;
+  wait.remove();
+  if (problem) {  // take the question back so it can be sent again
+    mine.messages.pop(); question.remove();
+    $("log").querySelectorAll(".error").forEach(e => e.remove());
+    bubble("error", problem);
+    $("question").value ||= text;
+  }
+  $("send").disabled = false;
+  $("question").focus({preventScroll: true});
+}
+
+function show(r, data) {
+  startChat(data, r.chat_provider);
+  $("nomodel")?.remove();
+  $("empty").hidden = true; $("out").hidden = false;
+  const p = r.probability * 100;
+  $("pct").textContent = p > 99.5 ? ">99%" : p < 0.5 ? "<1%" : Math.round(p) + "%";
+  $("verdict").textContent = r.label === "Addicted" ? "Prediction: addicted" : "Prediction: not addicted";
+  $("score").style.setProperty("--p", p);
+  $("score").classList.toggle("ok", r.label !== "Addicted");
+  $("pdferr").textContent = "";
+  $("blank").hidden = !r.blank;
+  $("blank").textContent = r.blank === 1 ? "1 blank answer was filled with a typical value."
+    : `${r.blank} blank answers were filled with typical values.`;
+
+  const top = r.effects.filter(e => Math.abs(e.points) >= 0.1).slice(0, 6);
+  $("effects").hidden = !top.length;
+  const most = Math.max(...top.map(e => Math.abs(e.points)));
+  $("bars").replaceChildren(...top.map(e => {
+    const up = e.points > 0, w = Math.abs(e.points) / most * 26;  // leaves room for the number
+    const row = el("div", {className: "row"}), plot = el("div", {className: "plot"});
+    const side = up ? "left" : "right";
+    plot.append(
+      el("i", {className: "bar"}, {[side]: "50%", width: w + "%", background: up ? "var(--up)" : "var(--down)",
+        borderRadius: up ? "0 4px 4px 0" : "4px 0 0 4px"}),
+      el("span", {className: "val", textContent: (up ? "+" : "−") + Math.abs(e.points).toFixed(1)}, {[side]: `calc(${50 + w}% + 6px)`}));
+    row.title = `${byName[e.name].label}: ${data[e.name]}`;
+    row.append(el("span", {textContent: byName[e.name].label}), plot);
+    return row;
+  }));
+
+  const total = data.daily_screen_time_hours;
+  const parts = [["Social media", data.social_media_hours, "--s1"], ["Gaming", data.gaming_hours, "--s2"], ["Work or study", data.work_study_hours, "--s3"]];
+  const complete = total > 0 && parts.every(x => x[1] !== undefined);
+  $("day").hidden = !complete;
+  if (complete) {
+    const used = parts.reduce((s, x) => s + x[1], 0), rest = +(total - used).toFixed(2);
+    if (rest > 0) parts.push(["Everything else", rest, "--rest"]);
+    $("daynote").textContent = rest < 0
+      ? `These activities add up to ${+used.toFixed(2)} hours, more than the ${total} hours of daily screen time entered. Check the numbers.`
+      : `${total} hours a day in total.`;
+    const shown = parts.filter(x => x[1] > 0);
+    $("split").replaceChildren(...shown.map(([n, h, c]) => el("i", {title: `${n}: ${h} h`}, {flex: `${h} 0 0`, background: `var(${c})`})));
+    $("split").setAttribute("aria-label", shown.map(([n, h]) => `${n} ${h} hours`).join(", "));
+    $("splitkey").replaceChildren(...shown.map(([n, h, c]) => {
+      const s = el("span"); s.append(el("i", {}, {background: `var(${c})`}), `${n} ${h} h`); return s;
+    }));
+  }
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const data = readForm();
+  if (!data) return;
+  const mine = ++ticket;
+  $("go").disabled = true; $("go").textContent = "Predicting…";
+  try {
+    const res = await fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    const body = await res.json().catch(() => ({}));
+    if (mine !== ticket) return;
+    if (res.ok) show(body, data);
+    else message(typeof body.detail === "string" ? body.detail : "Something in the form was not accepted. Check the numbers.");
+    if (innerWidth <= 860) $("results").scrollIntoView({behavior: "smooth"});
+  } catch {
+    if (mine === ticket) message("Could not reach the server. Check that app.py is still running.");
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Predict";
+  }
+});
+$("pdf").addEventListener("click", async () => {
+  const button = $("pdf");
+  let problem = "Could not reach the server. Check that app.py is still running.";
+  button.disabled = true; button.textContent = "Making the PDF…"; $("pdferr").textContent = "";
+  try {
+    const res = await fetch("/report", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(talk.person)});
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      problem = res.status === 404 ? "An older copy of the app is still running. Close every window running it, then open start.bat."
+        : `The PDF could not be made (error ${res.status}). ${typeof body.detail === "string" ? body.detail : "See the app's window for details."}`;
+      throw new Error();
+    }
+    const url = URL.createObjectURL(await res.blob());
+    el("a", {href: url, download: "smartphone-addiction-report.pdf"}).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch {
+    $("pdferr").textContent = problem;
+  } finally {
+    button.disabled = false; button.textContent = "Download PDF report";
+  }
+});
+$("ask").addEventListener("submit", event => { event.preventDefault(); ask($("question").value); });
+$("starters").addEventListener("click", event => { if (event.target.tagName === "BUTTON") ask(event.target.textContent); });
+$("discuss").addEventListener("click", () => { $("chat").scrollIntoView({behavior: "smooth", block: "center"}); $("question").focus({preventScroll: true}); });
+form.addEventListener("reset", () => {
+  ticket++;
+  message("Fill in the form and press Predict. The result appears here.");
+  setTimeout(readForm);
+});
+$("example").addEventListener("click", () => {
+  for (const f of FIELDS) {
+    if (f.options) form.querySelector(`input[name="${f.name}"][value="${f.example}"]`).checked = true;
+    else $(f.name).value = f.example;
+  }
+  form.requestSubmit();
+});
+</script>
+</body>
+</html>

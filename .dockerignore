@@ -1,0 +1,7 @@
+myenv/
+__pycache__/
+.git/
+.env
+*.csv
+*.ipynb
+smartphone_model.pkl
