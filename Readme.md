@@ -1,4 +1,4 @@
-# 📱 Smartphone Addiction Checker
+# 📱 Smartphone Addiction Checker [Live Link](https://smartphone-addiction-checker.onrender.com)
 
 <!-- ADD YOUR IMAGE HERE -->
 
